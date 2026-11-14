@@ -1,1036 +1,257 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Mouhamadou Mansour Niang — Développeur Web et technicien en reseau</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #080c10;
-      --surface: #0d1117;
-      --surface2: #161b22;
-      --border: #21262d;
-      --accent: #00ff88;
-      --accent2: #0af;
-      --text: #e6edf3;
-      --muted: #7d8590;
-      --danger: #ff4466;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Syne', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* NOISE OVERLAY */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 999;
-      opacity: 0.4;
-    }
-
-    /* GRID BG */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 3rem;
-      background: rgba(8,12,16,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.1rem;
-      color: var(--accent);
-      letter-spacing: -0.03em;
-    }
-
-    .nav-logo span { color: var(--muted); }
-
-    nav ul {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    nav ul a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      transition: color 0.2s;
-    }
-
-    nav ul a:hover { color: var(--accent); }
-
-    /* HERO */
-    #hero {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 3rem 4rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .hero-inner {
-      max-width: 720px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 0.3rem 0.8rem;
-      border-radius: 2px;
-      margin-bottom: 2rem;
-      letter-spacing: 0.1em;
-      animation: fadeUp 0.6s ease both;
-    }
-
-    .hero-tag::before { content: '> '; opacity: 0.5; }
-
-    h1 {
-      font-size: clamp(3rem, 7vw, 6rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      animation: fadeUp 0.6s 0.1s ease both;
-    }
-
-    h1 .accent { color: var(--accent); }
-    h1 .dim { color: var(--muted); font-weight: 400; }
-
-    .hero-desc {
-      margin-top: 1.5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 520px;
-      animation: fadeUp 0.6s 0.2s ease both;
-    }
-
-    .hero-desc .highlight { color: var(--accent2); }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2.5rem;
-      animation: fadeUp 0.6s 0.3s ease both;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.75rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--bg);
-      font-weight: 700;
-    }
-
-    .btn-primary:hover {
-      background: #00cc6a;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,255,136,0.25);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* TERMINAL BLOCK */
-    .terminal {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 420px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
-      animation: fadeLeft 0.8s 0.4s ease both;
-    }
-
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1rem;
-      background: var(--surface2);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .dot { width: 12px; height: 12px; border-radius: 50%; }
-    .dot-r { background: #ff5f57; }
-    .dot-y { background: #ffbd2e; }
-    .dot-g { background: #27c93f; }
-
-    .terminal-title {
-      flex: 1;
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .terminal-body {
-      padding: 1.5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      line-height: 2;
-    }
-
-    .t-line { display: flex; gap: 0.5rem; }
-    .t-prompt { color: var(--accent); }
-    .t-cmd { color: var(--text); }
-    .t-out { color: var(--muted); padding-left: 1rem; }
-    .t-out .val { color: var(--accent2); }
-    .t-cursor {
-      display: inline-block;
-      width: 8px; height: 1.1em;
-      background: var(--accent);
-      vertical-align: middle;
-      animation: blink 1s step-end infinite;
-    }
-
-    /* SECTIONS */
-    section {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 6rem 3rem;
-    }
-
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--accent);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-label::before { content: '// '; opacity: 0.5; }
-
-    h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 3rem;
-    }
-
-    /* SKILLS */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .skill-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s;
-    }
-
-    .skill-card:hover {
-      border-color: rgba(0,255,136,0.3);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
-    }
-
-    .skill-card:hover::before { transform: scaleX(1); }
-
-    .skill-icon {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-    }
-
-    .skill-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.75rem;
-    }
-
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 3px;
-      background: var(--surface2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    /* SKILL BAR */
-    .skill-bar {
-      height: 3px;
-      background: var(--border);
-      border-radius: 3px;
-      margin-top: 1rem;
-      overflow: hidden;
-    }
-
-    .skill-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      border-radius: 3px;
-      transition: width 1s ease;
-    }
-
-    /* PROJECTS */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2rem;
-      transition: all 0.3s;
-      position: relative;
-    }
-
-    .project-card:hover {
-      border-color: rgba(0,170,255,0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-    }
-
-    .project-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-    }
-
-    .project-icon {
-      font-size: 1.4rem;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 0.75rem;
-    }
-
-    .project-links a {
-      color: var(--muted);
-      font-size: 1.1rem;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .project-links a:hover { color: var(--accent); }
-
-    .project-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .project-desc {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .project-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .lang-dot {
-      display: inline-block;
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      margin-right: 0.4rem;
-    }
-
-    .lang-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .stars {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    /* CONTACT */
-    #contact {
-      border-top: 1px solid var(--border);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
-    .contact-info p {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 2rem;
-    }
-
-    .social-links {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .social-link {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.2s;
-    }
-
-    .social-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateX(6px);
-    }
-
-    .social-link-icon { font-size: 1.2rem; }
-
-    .social-link-info { flex: 1; }
-    .social-link-name {
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-    .social-link-handle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .social-link-arrow { color: var(--muted); font-size: 1.1rem; }
-
-    /* FORM */
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    input, textarea {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.75rem 1rem;
-      border-radius: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      transition: border-color 0.2s;
-      outline: none;
-      resize: vertical;
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    textarea { min-height: 120px; }
-
-    /* FOOTER */
-    footer {
-      position: relative;
-      z-index: 1;
-      border-top: 1px solid var(--border);
-      padding: 2rem 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .footer-text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .footer-text span { color: var(--accent); }
-
-    /* DIVIDER */
-    .divider {
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border), transparent);
-      margin: 0 auto;
-    }
-
-    /* ANIMATIONS */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeLeft {
-      from { opacity: 0; transform: translate(24px, -50%); }
-      to   { opacity: 1; transform: translate(0, -50%); }
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,136,0.4); }
-      50% { box-shadow: 0 0 0 8px rgba(0,255,136,0); }
-    }
-
-    .pulse { animation: pulse 2s infinite; }
-
-    /* STATUS */
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(0,255,136,0.08);
-      border: 1px solid rgba(0,255,136,0.25);
-      padding: 0.4rem 0.9rem;
-      border-radius: 20px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-      animation: fadeUp 0.5s ease both;
-    }
-
-    .status-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2s infinite;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .terminal { display: none; }
-      nav { padding: 1rem 1.5rem; }
-      nav ul { gap: 1.5rem; }
-      #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
-    }
-
-    @media (max-width: 600px) {
-      nav ul { display: none; }
-      .projects-grid, .skills-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mouhamadou Mansour Niang — Réseaux & cybersécurité</title>
+<meta name="description" content="Étudiant à l’ESP de Dakar en télécommunications, réseaux et systèmes d’information. Projets, parcours et contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#f1eadb;--card:#e8dfcb;--ink:#2e2a24;--mute:#6f6757;--line:#d6cab2;--acc:#6b5a3e}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 'IBM Plex Sans',system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(241,234,219,.95);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font:500 .98rem 'IBM Plex Sans',sans-serif;text-decoration:none}
+nav{display:flex;gap:26px;font:400 .78rem 'IBM Plex Mono',monospace}
+nav a{text-decoration:none;color:var(--mute);border-bottom:1px solid transparent;padding:4px 0;transition:color .2s}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--acc)}
+#clock{font:400 .75rem 'IBM Plex Mono',monospace;color:var(--mute)}
+
+#top{padding:100px 0 80px}
+.kicker{font:400 .8rem 'IBM Plex Mono',monospace;color:var(--mute);margin-bottom:24px}
+h1{font:500 clamp(1.9rem,4.6vw,3.2rem)/1.15 'IBM Plex Sans',sans-serif;letter-spacing:-.015em;max-width:760px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{max-width:600px;margin-top:28px;color:#4a443a}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{font:400 .82rem 'IBM Plex Mono',monospace;text-decoration:none;padding:11px 18px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;transition:.2s}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+
+.sec{padding:76px 0;border-top:1px solid var(--line)}
+.sec h2{font:500 1.5rem/1.2 'IBM Plex Sans',sans-serif;margin-bottom:38px;display:flex;gap:14px;align-items:baseline}
+.sec h2 span{font:400 .78rem 'IBM Plex Mono',monospace;color:var(--acc)}
+
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.when{font:400 .78rem 'IBM Plex Mono',monospace;color:var(--mute);padding-top:3px}
+.row h3{font:500 1.05rem 'IBM Plex Sans',sans-serif;margin-bottom:3px}
+.row p{color:#4f493e;max-width:620px}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:400 .76rem 'IBM Plex Mono',monospace;background:none;color:var(--mute);border:1px solid var(--line);padding:6px 14px;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--ink);border-color:var(--mute)}
+.filters button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.proj{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 30px;transition:padding .25s}
+.proj:hover{padding-left:10px}
+.proj[hidden]{display:none}
+.proj h3{font:500 1.1rem 'IBM Plex Sans',sans-serif}
+.proj p{grid-column:1;color:#4f493e;max-width:640px}
+.proj .tag{grid-row:1;grid-column:2;font:400 .74rem 'IBM Plex Mono',monospace;color:var(--acc);align-self:center}
+
+.sub{font:400 .78rem 'IBM Plex Mono',monospace;color:var(--mute);margin:52px 0 16px}
+#repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+#repos a{background:var(--bg);padding:18px;text-decoration:none;display:block;transition:background .2s}
+#repos a:hover{background:var(--card)}
+#repos b{font:500 .98rem 'IBM Plex Sans';display:block;margin-bottom:4px}
+#repos span{display:block;color:var(--mute);font-size:.88rem}
+#repos small{display:block;margin-top:10px;font:400 .72rem 'IBM Plex Mono',monospace;color:var(--acc)}
+#repos .note{grid-column:1/-1;background:var(--bg);padding:18px;color:var(--mute);font-size:.9rem}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px}
+.skills h3{font:400 .78rem 'IBM Plex Mono',monospace;color:var(--acc);margin-bottom:12px}
+.skills li{list-style:none;padding:7px 0;border-top:1px solid var(--line);color:#3f3a31}
+
+.mail{display:inline-block;font:500 clamp(1.1rem,3.4vw,1.9rem) 'IBM Plex Sans',sans-serif;text-decoration:none;border-bottom:1px solid var(--acc);word-break:break-all;transition:color .2s}
+.mail:hover{color:var(--acc)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.links li{list-style:none;border-top:1px solid var(--line)}
+.links li:last-child{border-bottom:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;text-decoration:none;transition:padding .2s,color .2s}
+.links a:hover{padding-left:8px;color:var(--acc)}
+.links span{font:400 .78rem 'IBM Plex Mono',monospace;color:var(--mute)}
+form{display:grid;gap:14px}
+label{font:400 .74rem 'IBM Plex Mono',monospace;color:var(--mute);display:grid;gap:6px}
+input,textarea{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:400 1rem 'IBM Plex Sans',sans-serif;padding:8px 0;outline:none;resize:vertical;transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--acc)}
+form button{justify-self:start}
+
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font:400 .75rem 'IBM Plex Mono',monospace}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+html.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}}
+@media(max-width:760px){
+ .row{grid-template-columns:1fr;gap:4px}
+ .contact{grid-template-columns:1fr;gap:36px}
+ #clock{display:none}
+ nav{gap:16px}
+ #top{padding:64px 0 56px}
+ .proj{grid-template-columns:1fr}.proj .tag{grid-row:auto;grid-column:1}
+}
+@media print{
+ .noprint,header{display:none!important}
+ html.js .rv{opacity:1!important;transform:none!important}
+ body{background:#fff;color:#000;font-size:11pt}
+ #top{padding:0 0 20px}.sec{padding:24px 0;break-inside:avoid}
+ .proj:hover,.links a:hover{padding-left:0}
+}
+</style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">mmn<span>/</span>portfolio</div>
-  <ul>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projets</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<header class="noprint">
+ <div class="wrap">
+  <a class="brand" href="#top">M. M. Niang</a>
+  <nav>
+   <a href="#parcours">Parcours</a>
+   <a href="#projets">Projets</a>
+   <a href="#competences">Compétences</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <span id="clock"></span>
+ </div>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="status-badge">
-      <span class="status-dot"></span>
-      Disponible pour des opportunités
-    </div>
-    <div class="hero-tag">Étudiant L2 SI & Télécom — ESP Dakar & UVS · Certifié HCIA-Datacom</div>
-    <h1>
-      Bonjour,<br/>
-      je suis <span class="accent">Mansour</span><span class="dim">.</span>
-    </h1>
-    <p class="hero-desc">
-      Étudiant en <span class="highlight">Systèmes d'Information & Télécom</span> à l'<span class="highlight">École Polytechnique de Dakar</span>,
-      développeur web passionné et certifié <span class="highlight">HCIA-Datacom (Huawei)</span>.
-      Je construis des apps modernes et maîtrise les architectures réseau.
-    </p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">Voir mes projets →</a>
-      <a href="#contact" class="btn btn-ghost">Me contacter</a>
-    </div>
+<main>
+<section id="top">
+ <div class="wrap">
+  <p class="kicker">Mouhamadou Mansour Niang — Dakar, Sénégal</p>
+  <h1>Des réseaux solides, et l’envie de comprendre <em>comment ils cassent.</em></h1>
+  <p class="lead">Étudiant à l’ESP de Dakar (UCAD) en télécommunications, réseaux et systèmes d’information. Je vise le métier d’ingénieur en cybersécurité et j’apprends en pratiquant : configuration réseau, radio logicielle, web et exercices sur HackTheBox.</p>
+  <div class="cta noprint">
+   <button class="btn fill" onclick="window.print()">Enregistrer mon CV en PDF</button>
+   <a class="btn" href="mailto:mmnsr.niang@gmail.com">Écrire un message</a>
+   <a class="btn" href="tel:+221784825335">+221 78 482 53 35</a>
   </div>
-
-  <div class="terminal">
-    <div class="terminal-bar">
-      <span class="dot dot-r"></span>
-      <span class="dot dot-y"></span>
-      <span class="dot dot-g"></span>
-      <span class="terminal-title">~/portfolio — zsh</span>
-    </div>
-    <div class="terminal-body">
-      <div class="t-line"><span class="t-prompt">~$</span><span class="t-cmd">whoami</span></div>
-      <div class="t-out"><span class="val">mansour_niang</span></div>
-      <div class="t-line"><span class="t-prompt">~$</span><span class="t-cmd">cat info.json</span></div>
-      <div class="t-out">{</div>
-      <div class="t-out">&nbsp;&nbsp;"nom": <span class="val">"Mouhamadou Mansour Niang"</span>,</div>
-      <div class="t-out">&nbsp;&nbsp;"école": <span class="val">"ESP Dakar"</span>,</div>
-      <div class="t-out">&nbsp;&nbsp;"niveau": <span class="val">"Licence 2"</span>,</div>
-      <div class="t-out">&nbsp;&nbsp;"filières": [<span class="val">"SI"</span>, <span class="val">"Télécom"</span>],</div>
-      <div class="t-out">&nbsp;&nbsp;"certif": <span class="val">"HCIA-Datacom v1.0"</span>,</div>
-      <div class="t-out">&nbsp;&nbsp;"dispo": <span class="val">true</span></div>
-      <div class="t-out">}</div>
-      <div class="t-line"><span class="t-prompt">~$</span><span class="t-cmd"><span class="t-cursor"></span></span></div>
-    </div>
-  </div>
+ </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-label">compétences</div>
-  <h2>Stack technique</h2>
-
-  <!-- CERTIFICATION BADGE -->
-  <div style="display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid rgba(255,0,102,0.3);border-radius:8px;padding:1rem 1.5rem;margin-bottom:2.5rem;max-width:520px;">
-    <div style="font-size:2rem">🏅</div>
-    <div>
-      <div style="font-weight:700;font-size:1rem;margin-bottom:0.2rem">Certifié HCIA-Datacom V1.0</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted)">Huawei Talent Online · ICT Academy — Réseaux & Datacom</div>
-    </div>
-    <div style="margin-left:auto;background:rgba(255,0,102,0.1);border:1px solid rgba(255,0,102,0.4);border-radius:4px;padding:0.3rem 0.7rem;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#ff4488;white-space:nowrap;">✓ Vérifié</div>
+<section class="sec" id="parcours">
+ <div class="wrap">
+  <h2 class="rv"><span>01</span>Parcours</h2>
+  <div class="rv">
+   <div class="row"><div class="when">En cours</div><div><h3>Stage — Africa Mobile Network Service</h3><p>Stage en entreprise, mené en parallèle des études.</p></div></div>
+   <div class="row"><div class="when">ESP · UCAD, Dakar</div><div><h3>Licence 3 SRT</h3><p>Télécommunications, réseaux et systèmes d’information : administration réseau, programmation système en C sous Linux, traitement du signal et RF.</p></div></div>
+   <div class="row"><div class="when">UVS · UNCHK</div><div><h3>Licence 2 SIMAC</h3><p>Système informatique et mathématiques appliquées à la cybersécurité.</p></div></div>
+   <div class="row"><div class="when">Engagement</div><div><h3>CODI — chargé de communication</h3><p>Comité d’Organisation des Intégrations, aux côtés de SYNAPSE (Génie Informatique, ESP).</p></div></div>
+   <div class="row"><div class="when">Certification</div><div><h3>Huawei HCIA-Datacom V1.0</h3><p>Obtenue via Huawei Talent Online. Fondamentaux des réseaux de données.</p></div></div>
   </div>
-
-  <div class="skills-grid">
-
-    <div class="skill-card">
-      <div class="skill-icon">🌐</div>
-      <div class="skill-name">Frontend</div>
-      <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
-      <div class="skill-tags">
-        <span class="tag">HTML5</span>
-        <span class="tag">CSS3</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">React</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon">⚙️</div>
-      <div class="skill-name">Backend</div>
-      <div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div>
-      <div class="skill-tags">
-        <span class="tag">Node.js</span>
-        <span class="tag">PHP</span>
-        <span class="tag">Python</span>
-        <span class="tag">SQL</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon">🔌</div>
-      <div class="skill-name">Réseaux & Télécom</div>
-      <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
-      <div class="skill-tags">
-        <span class="tag">TCP/IP</span>
-        <span class="tag">Cisco</span>
-        <span class="tag">VLAN</span>
-        <span class="tag">Wireshark</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon">🗄️</div>
-      <div class="skill-name">Bases de données</div>
-      <div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div>
-      <div class="skill-tags">
-        <span class="tag">MySQL</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">MongoDB</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon">🛠️</div>
-      <div class="skill-name">Outils & DevOps</div>
-      <div class="skill-bar"><div class="skill-bar-fill" style="width:60%"></div></div>
-      <div class="skill-tags">
-        <span class="tag">Git</span>
-        <span class="tag">GitHub</span>
-        <span class="tag">Linux</span>
-        <span class="tag">Docker</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon">💻</div>
-      <div class="skill-name">Systèmes d'Information</div>
-      <div class="skill-bar"><div class="skill-bar-fill" style="width:68%"></div></div>
-      <div class="skill-tags">
-        <span class="tag">UML</span>
-        <span class="tag">Merise</span>
-        <span class="tag">MVC</span>
-        <span class="tag">REST API</span>
-      </div>
-    </div>
-
-  </div>
+ </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-label">github</div>
-  <h2>Mes projets</h2>
-  <div class="projects-grid">
-
-    <!-- FEATURED PROJECT -->
-    <div class="project-card" style="border-color:rgba(0,255,136,0.35);grid-column:1/-1;background:linear-gradient(135deg,#0d1117,#0f1f14);">
-      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.2rem;">
-        <span style="background:rgba(0,255,136,0.12);border:1px solid rgba(0,255,136,0.35);border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--accent);padding:0.25rem 0.75rem;">👑 Chef de Projet</span>
-        <span style="background:rgba(0,170,255,0.1);border:1px solid rgba(0,170,255,0.3);border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--accent2);padding:0.25rem 0.75rem;">🎓 Projet Scolaire · ESP Dakar</span>
-      </div>
-      <div class="project-header">
-        <div style="display:flex;align-items:center;gap:0.75rem;">
-          <div class="project-icon" style="font-size:2rem">🇸🇳</div>
-          <div>
-            <div class="project-name" style="font-size:1.4rem;letter-spacing:-0.02em">XEUYOU NDAW YI</div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);margin-top:0.2rem">Numérisation de la recherche d'emploi au Sénégal</div>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/mansour-niang" title="GitHub">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-1.93c-3.19.69-3.86-1.54-3.86-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.17a10.96 10.96 0 012.87-.39c.97 0 1.95.13 2.87.39 2.19-1.48 3.15-1.17 3.15-1.17.62 1.57.23 2.73.11 3.02.74.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.24 5.65.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.79.55A11.5 11.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="project-desc" style="font-size:0.85rem;margin-top:0.5rem;max-width:700px;">
-        Plateforme web de mise en relation entre jeunes diplômés et recruteurs au Sénégal.
-        Dépôt de CV en ligne, offres d'emploi géolocalisées, messagerie intégrée et tableau de bord employeur.
-        Projet mené en équipe à l'ESP Dakar sous ma direction en tant que chef de projet.
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.25rem;">
-        <span class="tag">HTML/CSS</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">PHP</span>
-        <span class="tag">MySQL</span>
-        <span class="tag">UML</span>
-        <span class="tag">Merise</span>
-      </div>
-      <div class="project-footer">
-        <div>
-          <span class="lang-dot" style="background:#4F5D95"></span>
-          <span class="lang-label">PHP · Projet d'équipe ESP</span>
-        </div>
-        <span class="stars" style="color:var(--accent)">⭐ Projet phare</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-header">
-        <div class="project-icon">📁</div>
-        <div class="project-links">
-          <a href="https://github.com/mansour-niang" title="GitHub">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-1.93c-3.19.69-3.86-1.54-3.86-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.17a10.96 10.96 0 012.87-.39c.97 0 1.95.13 2.87.39 2.19-1.48 3.15-1.17 3.15-1.17.62 1.57.23 2.73.11 3.02.74.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.24 5.65.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.79.55A11.5 11.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-          </a>
-          <a href="#" title="Voir le projet">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="project-name">Application de Gestion</div>
-      <div class="project-desc">
-        Application web full-stack avec authentification, tableau de bord et gestion CRUD complète. Interface responsive et API REST.
-      </div>
-      <div class="skill-tags" style="margin-top:1rem">
-        <span class="tag">React</span>
-        <span class="tag">Node.js</span>
-        <span class="tag">MySQL</span>
-      </div>
-      <div class="project-footer">
-        <div>
-          <span class="lang-dot" style="background:#f7df1e"></span>
-          <span class="lang-label">JavaScript</span>
-        </div>
-        <span class="stars">★ 12</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-header">
-        <div class="project-icon">🔌</div>
-        <div class="project-links">
-          <a href="https://github.com/mansour-niang" title="GitHub">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-1.93c-3.19.69-3.86-1.54-3.86-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.17a10.96 10.96 0 012.87-.39c.97 0 1.95.13 2.87.39 2.19-1.48 3.15-1.17 3.15-1.17.62 1.57.23 2.73.11 3.02.74.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.24 5.65.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.79.55A11.5 11.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="project-name">Simulateur Réseau</div>
-      <div class="project-desc">
-        Simulation de topologies réseau en Python. Modélisation des protocoles de routage et analyse de paquets avec visualisation.
-      </div>
-      <div class="skill-tags" style="margin-top:1rem">
-        <span class="tag">Python</span>
-        <span class="tag">TCP/IP</span>
-        <span class="tag">Cisco</span>
-      </div>
-      <div class="project-footer">
-        <div>
-          <span class="lang-dot" style="background:#3572A5"></span>
-          <span class="lang-label">Python</span>
-        </div>
-        <span class="stars">★ 8</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-header">
-        <div class="project-icon">🌍</div>
-        <div class="project-links">
-          <a href="https://github.com/mansour-niang" title="GitHub">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-1.93c-3.19.69-3.86-1.54-3.86-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.17a10.96 10.96 0 012.87-.39c.97 0 1.95.13 2.87.39 2.19-1.48 3.15-1.17 3.15-1.17.62 1.57.23 2.73.11 3.02.74.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.24 5.65.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.79.55A11.5 11.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-          </a>
-          <a href="#" title="Demo live">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="project-name">Site Vitrine E-commerce</div>
-      <div class="project-desc">
-        Boutique en ligne avec panier, filtres produits et interface admin. Intégration d'une API de paiement et système de commandes.
-      </div>
-      <div class="skill-tags" style="margin-top:1rem">
-        <span class="tag">PHP</span>
-        <span class="tag">MySQL</span>
-        <span class="tag">CSS3</span>
-      </div>
-      <div class="project-footer">
-        <div>
-          <span class="lang-dot" style="background:#4F5D95"></span>
-          <span class="lang-label">PHP</span>
-        </div>
-        <span class="stars">★ 5</span>
-      </div>
-    </div>
-
+<section class="sec" id="projets">
+ <div class="wrap">
+  <h2 class="rv"><span>02</span>Projets</h2>
+  <div class="filters rv noprint" id="filters">
+   <button class="on" data-f="all">Tous</button>
+   <button data-f="Réseaux">Réseaux</button>
+   <button data-f="Sécurité">Sécurité</button>
+   <button data-f="Radio">Radio</button>
+   <button data-f="Web">Web</button>
+   <button data-f="Données">Données</button>
   </div>
-  <div style="margin-top:2rem;text-align:center">
-    <a href="https://github.com/mansour-niang" class="btn btn-ghost" target="_blank">
-      Voir tous mes repos sur GitHub →
-    </a>
+  <div class="rv" id="list">
+   <article class="proj" data-t="Web"><h3>XEUYOU NDAW YI</h3><span class="tag">Web · chef de projet</span><p>Numérisation de la recherche d’emploi : mettre en relation candidats et recruteurs. Projet scolaire à l’ESP, que je dirige en tant que chef de projet.</p></article>
+   <article class="proj" data-t="Radio"><h3>Réception du satellite FOSSASAT-2E20</h3><span class="tag">Radio</span><p>Étude de la chaîne de réception du signal LoRa du satellite : réception RF et radio logicielle (SDR).</p></article>
+   <article class="proj" data-t="Réseaux"><h3>VLAN et routage inter-VLAN</h3><span class="tag">Réseaux</span><p>Mise en place de VLAN et du routage inter-VLAN sur équipements Cisco et Huawei avec une machine Ubuntu, documentée dans un rapport technique.</p></article>
+   <article class="proj" data-t="Données"><h3>Gestion des états civils</h3><span class="tag">Données</span><p>Base de données relationnelle pour la gestion des états civils d’une commune (SIMAC, UNCHK).</p></article>
+   <article class="proj" data-t="Sécurité"><h3>Projet intégré d’ethical hacking</h3><span class="tag">Sécurité</span><p>Trois sujets traités parmi dix, avec un rapport final sur la méthode et les résultats.</p></article>
   </div>
+
+  <p class="sub noprint">// sur GitHub</p>
+  <div id="repos" class="noprint"></div>
+ </div>
 </section>
 
-<div class="divider"></div>
+<section class="sec" id="competences">
+ <div class="wrap">
+  <h2 class="rv"><span>03</span>Compétences</h2>
+  <div class="skills rv">
+   <div><h3>Réseaux</h3><ul><li>Cisco, Huawei</li><li>VLAN, routage statique et inter-VLAN</li><li>Packet Tracer</li><li>IPv4, IPv6</li></ul></div>
+   <div><h3>Sécurité</h3><ul><li>HackTheBox</li><li>Ethical hacking</li><li>Bases de la cybersécurité (SIMAC)</li></ul></div>
+   <div><h3>Systèmes et code</h3><ul><li>C sous Linux, sockets</li><li>HTML, CSS, JavaScript</li><li>SQL, bases relationnelles</li></ul></div>
+   <div><h3>Radio</h3><ul><li>LoRa</li><li>SDR</li><li>Traitement du signal</li></ul></div>
+  </div>
+ </div>
+</section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-label">contact</div>
-  <h2>Travaillons ensemble</h2>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <p>
-        Étudiant en L2 SI & Télécom à l'<strong style="color:var(--text)">ESP de Dakar</strong>, certifié
-        <strong style="color:var(--accent)">HCIA-Datacom (Huawei)</strong>, je suis ouvert à des stages,
-        projets collaboratifs ou missions freelance. Parlons-en !
-      </p>
-      <div class="social-links">
-        <a href="https://github.com/mansour-niang" class="social-link" target="_blank">
-          <span class="social-link-icon">
-            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-1.93c-3.19.69-3.86-1.54-3.86-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.17a10.96 10.96 0 012.87-.39c.97 0 1.95.13 2.87.39 2.19-1.48 3.15-1.17 3.15-1.17.62 1.57.23 2.73.11 3.02.74.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.24 5.65.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.79.55A11.5 11.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-          </span>
-          <div class="social-link-info">
-            <div class="social-link-name">GitHub</div>
-            <div class="social-link-handle">@mansour-niang</div>
-          </div>
-          <span class="social-link-arrow">→</span>
-        </a>
-        <a href="https://linkedin.com/in/mouhamadou-mansour-niang" class="social-link" target="_blank">
-          <span class="social-link-icon">💼</span>
-          <div class="social-link-info">
-            <div class="social-link-name">LinkedIn</div>
-            <div class="social-link-handle">Mouhamadou Mansour Niang</div>
-          </div>
-          <span class="social-link-arrow">→</span>
-        </a>
-        <a href="mailto:manzoniang@gmail.com" class="social-link">
-          <span class="social-link-icon">📧</span>
-          <div class="social-link-info">
-            <div class="social-link-name">Email</div>
-            <div class="social-link-handle">manzoniang@gmail.com</div>
-          </div>
-          <span class="social-link-arrow">→</span>
-        </a>
-      </div>
-    </div>
-
-    <form class="contact-form" onsubmit="handleSubmit(event)">
-      <div class="form-group">
-        <label>Nom</label>
-        <input type="text" placeholder="Jean Dupont" required />
-      </div>
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" placeholder="jean@example.com" required />
-      </div>
-      <div class="form-group">
-        <label>Message</label>
-        <textarea placeholder="Bonjour, je voudrais..."></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary" style="align-self:flex-start">
-        Envoyer le message →
-      </button>
-      <div id="form-success" style="display:none;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--accent)">
-        ✓ Message envoyé avec succès !
-      </div>
+<section class="sec" id="contact">
+ <div class="wrap">
+  <h2 class="rv"><span>04</span>Contact</h2>
+  <div class="rv">
+   <a class="mail" href="mailto:mmnsr.niang@gmail.com">mmnsr.niang@gmail.com</a>
+   <div class="contact">
+    <ul class="links">
+     <li><a href="https://github.com/manzoniang" target="_blank" rel="noopener">GitHub <span>@manzoniang</span></a></li>
+     <li><a href="https://www.linkedin.com/in/mouhamadou-mansour-niang" target="_blank" rel="noopener">LinkedIn <span>Mouhamadou Mansour Niang</span></a></li>
+     <li><a href="tel:+221784825335">Téléphone <span>+221 78 482 53 35</span></a></li>
+     <li class="noprint"><a href="#" onclick="window.print();return false">Curriculum vitae <span>enregistrer en PDF</span></a></li>
+    </ul>
+    <form id="form" class="noprint">
+     <label>Votre nom<input name="n" required></label>
+     <label>Message<textarea name="m" rows="4" required></textarea></label>
+     <button class="btn" type="submit">Ouvrir dans ma messagerie</button>
     </form>
+   </div>
   </div>
+ </div>
 </section>
+</main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-text">© 2025 — Conçu & développé avec <span>❤</span> par <span>Mouhamadou Mansour Niang</span></div>
-  <div class="footer-text">ESP Dakar · L2 SI & Télécom · HCIA-Datacom</div>
-</footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Mouhamadou Mansour Niang</span><span>ESP · UCAD · Dakar</span></div></footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  // Skill bar animation on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
-          bar.style.width = bar.style.width;
-        });
-      }
-    });
-  }, { threshold: 0.1 });
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
-  document.querySelectorAll('.skills-grid').forEach(el => observer.observe(el));
+// Heure de Dakar
+const fmt=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Dakar'});
+const tick=()=>$('#clock').textContent=fmt.format(new Date())+' à Dakar';
+tick();setInterval(tick,20000);
+$('#yr').textContent=new Date().getFullYear();
 
-  // Form submit
-  function handleSubmit(e) {
-    e.preventDefault();
-    document.getElementById('form-success').style.display = 'block';
-    e.target.reset();
-    setTimeout(() => {
-      document.getElementById('form-success').style.display = 'none';
-    }, 4000);
-  }
+// Apparition au défilement
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+$$('.rv').forEach(el=>io.observe(el));
 
-  // Scroll animation
-  const cards = document.querySelectorAll('.skill-card, .project-card, .social-link');
-  const cardObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.style.opacity = '1';
-          entry.target.style.tran
+// Lien actif dans le menu
+const links=$$('nav a');
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>so.observe(s));
+
+// Filtre des projets
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.proj').forEach(p=>p.hidden=b.dataset.f!=='all'&&p.dataset.t!==b.dataset.f);
+});
+
+// Dépôts GitHub en direct
+const box=$('#repos');
+const note=t=>{box.innerHTML='';const d=document.createElement('div');d.className='note';d.textContent=t;box.append(d)};
+box.innerHTML='';
+const d=document.createElement('div');d.className='note';
+d.append('Mes dépôts publics sont sur ');
+const a=document.createElement('a');a.href='https://github.com/manzoniang';a.target='_blank';a.rel='noopener';a.textContent='github.com/manzoniang';
+d.append(a,'.');box.append(d);
+
+// Formulaire → messagerie
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target;
+  location.href='mailto:mmnsr.niang@gmail.com?subject='+encodeURIComponent('Message depuis ton portfolio — '+f.n.value)+'&body='+encodeURIComponent(f.m.value);
+});
+</script>
+</body>
+</html>
